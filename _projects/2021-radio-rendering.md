@@ -12,68 +12,31 @@ imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tub
 > 📄 **Example page.** Replace all of it with your own project. The Latin text below is
 > filler, here to show what a finished page looks like.
 
-For a class, we were asked to CAD a complex object. This design was...Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut nec accumsan leo. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Aenean faucibus luctus est, sed bibendum tellus. 
-| Member(s) | Length $L$ (m) | Internal Force $F$ (kN) | Sense |
-| :--- | :---: | :---: | :---: |
-| $HA, NG$ | $2.800$ | $0.00$ | Zero-force |
-| $HI, MN$ | $2.000$ | $0.00$ | Zero-force |
-| $KD$ | $2.000$ | $0.00$ | Zero-force |
-| $AI, GM$ | $3.441$ | $-8.96$ | Compression |
-| $IJ, LM$ | $2.000$ | $-9.52$ | Compression |
-| $JK, KL$ | $2.000$ | $-11.25$ | Compression |
-| $JC, LE$ | $2.100$ | $-1.73$ | Compression |
-| $AB, FG$ | $2.040$ | $+5.31$ | Tension |
-| $BC, EF$ | $2.022$ | $+5.27$ | Tension |
-| $CD, DE$ | $2.002$ | $+9.54$ | Tension |
-| $IB, MF$ | $2.400$ | $+2.76$ | Tension |
-| $IC, ME$ | $2.900$ | $+6.26$ | Tension |
-| $JD, LD$ | $2.828$ | $+2.44$ | Tension |
 
-<div style="max-width: 800px;">
-  <canvas id="forceChart"></canvas>
-</div>
+<table class="truss-table">
+  <thead>
+    <tr>
+      <th>Member(s)</th>
+      <th>Length (m)</th>
+      <th>Internal Force (kN)</th>
+      <th>Sense</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>HA, NG</td><td>2.800</td><td>0.00</td><td>Zero-force</td></tr>
+    <tr><td>HI, MN</td><td>2.000</td><td>0.00</td><td>Zero-force</td></tr>
+    <tr><td>KD</td><td>2.000</td><td>0.00</td><td>Zero-force</td></tr>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  const ctx = document.getElementById('forceChart');
+    <tr><td>AI, GM</td><td>3.441</td><td>-8.96</td><td>Compression</td></tr>
+    <tr><td>IJ, LM</td><td>2.000</td><td>-9.52</td><td>Compression</td></tr>
+    <tr><td>JK, KL</td><td>2.000</td><td>-11.25</td><td>Compression</td></tr>
+    <tr><td>JC, LE</td><td>2.100</td><td>-1.73</td><td>Compression</td></tr>
 
-new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: ['AT-GM', 'IJ-LM', 'JK-KL', 'JC-LE', 'AB-FG', 'BC-EF'],
-        datasets: [{
-            label: 'Internal Force (kN)',
-            data: [-8.96, -9.52, -11.25, -1.73, 5.31, 5.27],
-            backgroundColor: [
-                '#e74c3c',
-                '#e74c3c',
-                '#e74c3c',
-                '#e74c3c',
-                '#3498db',
-                '#3498db'
-            ],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            title: {
-                display: true,
-                text: 'Truss Member Internal Forces'
-            },
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            y: {
-                title: {
-                    display: true,
-                    text: 'Force (kN)'
-                }
-            }
-        }
-    }
-});
-</script>
+    <tr><td>AB, FG</td><td>2.040</td><td>+5.31</td><td>Tension</td></tr>
+    <tr><td>BC, EF</td><td>2.022</td><td>+5.27</td><td>Tension</td></tr>
+    <tr><td>CD, DE</td><td>2.002</td><td>+9.54</td><td>Tension</td></tr>
+    <tr><td>IB, MF</td><td>2.400</td><td>+2.76</td><td>Tension</td></tr>
+    <tr><td>IC, ME</td><td>2.900</td><td>+6.26</td><td>Tension</td></tr>
+    <tr><td>JD, LD</td><td>2.828</td><td>+2.44</td><td>Tension</td></tr>
+  </tbody>
+</table>
