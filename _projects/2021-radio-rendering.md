@@ -12,6 +12,11 @@ imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tub
 > 📄 **Example page.** Replace all of it with your own project. The Latin text below is
 > filler, here to show what a finished page looks like.
 
+## Executive Summary
+
+To provide the Ithaca community with a safe, lightweight pedestrian crossing across a 12.0 m gorge, this project develops and verifies a symmetric, planar pin-jointed truss bridge designed to support a 30 kN distributed pedestrian load (15 kN per longitudinal truss) while minimizing structural mass. Using an **inverted (sagging) bottom-chord truss configuration** spanning six 2.0 m bays—tapering from 2.8 m high at the pin-and-roller supports to 2.0 m at midspan—the final design optimizes member sizing with **6061-T6 aluminum hollow square tubing** ($60 \times 60 \times 4\text{ mm}$ for primary compression members and $35 \times 35 \times 3\text{ mm}$ for tension, vertical, and zero-force members).
+
+Accounting for both pedestrian tributary loads and structural self-weight, the final two-truss system achieves a total structural truss mass of **160.2 kg** (80.1 kg per truss), maintains a minimum factor of safety of **2.90** against Euler buckling ($\ge 2.0$ required), and limits maximum midspan vertical deflection to **6.34 mm** ($\le 25.0\text{ mm}$ allowable).
 
 <table class="truss-table">
   <thead>
