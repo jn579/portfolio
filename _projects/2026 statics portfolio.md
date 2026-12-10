@@ -55,7 +55,7 @@ To select the most efficient structural geometry before detailed optimization, *
 ## Free Body Diagrams
 
 ## Member-Force Analysis
-
+[View the full PDF](portfolio statics.pdf)
 <table class="truss-table">
   <thead>
     <tr>
