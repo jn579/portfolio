@@ -21,13 +21,46 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 
 ![Initial Design Sketch](/assets/images/my_design.png)
 
-To select the most efficient structural geometry before detailed optimization, Candidate A and Candidate B were evaluated under identical loading conditions.
+<table>
+  <thead>
+    <tr>
+      <th>Geometric / Statics Metric</th>
+      <th>Candidate A: Constant-Height Pratt (h = 2.4 m)</th>
+      <th>Candidate B: Inverted Bottom-Chord (h = 2.8 m &rarr; 2.0 m)</th>
+      <th>Structural Advantage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Total Member Length (1 Truss)</strong></td>
+      <td>59.54 m (25 members)</td>
+      <td><strong>57.07 m</strong> (25 members)</td>
+      <td><strong>4.1% shorter</strong> baseline bar length (saves 2.47 m per truss)</td>
+    </tr>
+    <tr>
+      <td><strong>Zero-Force Members</strong></td>
+      <td>2 (HA, NG)</td>
+      <td><strong>5</strong> (HA, HI, KD, MN, NG)</td>
+      <td>Eliminates outer top-chord forces completely</td>
+    </tr>
+    <tr>
+      <td><strong>Compression Members Subject to Buckling</strong></td>
+      <td>10 members (21.60 m total)</td>
+      <td><strong>6 members</strong> (14.88 m total)</td>
+      <td>Verticals IB, MF switch to tension; <strong>31% less</strong> compression length</td>
+    </tr>
+    <tr>
+      <td><strong>Max Chord Force (External Load)</strong></td>
+      <td>9.38 kN</td>
+      <td>11.25 kN</td>
+      <td>Slightly higher midspan force due to 2.0 m midspan height</td>
+    </tr>
+  </tbody>
+</table>
 
-**Selection Conclusion:** Although Candidate B experiences a slightly higher midspan chord force, it remains within all stress and deflection limits while reducing total structural mass by **23.8 kg**. Candidate B was therefore selected for full verification.
-
-## Free Body Diagrams
-
-(Add diagrams here)
+<p>
+  <strong>Selection Conclusion:</strong> Although Candidate B carries a slightly higher midspan chord force (11.25 kN vs. 9.38 kN) due to its shallower 2.0 m midspan depth, it reduces total member length by 2.47 m per truss, creates five zero-force members, and cuts total compression-member length by 31% (from 21.60 m to 14.88 m). Candidate B was therefore selected for full analysis and sizing.
+</p>
 
 ## Free Body Diagrams and Member-Force Analysis
 
@@ -110,10 +143,6 @@ Dividing by **EA = 62,397 kN** gives the midspan vertical deflection before self
 <h2>Comparison of Design Iterations</h2>
 <p>
   After selecting the inverted bottom-chord geometry, three material and cross-section iterations were evaluated to satisfy factor-of-safety (&ge; 2.0) and vertical deflection (&le; 25 mm) limits while minimizing structural weight.
-</p>
-
-<h2>Comparison of Design Iterations</h2>
-<p>
   Each iteration answers one clear question: first whether a uniform 6061-T6 aluminum square tube works under external loads, next whether it still holds up once its own weight is included, and finally whether downsizing lighter members reduces mass without sacrificing safety.
 </p>
 
