@@ -46,7 +46,8 @@ To select the most efficient structural geometry before detailed optimization, *
       <td>Eliminates heavy outer top-chord compression</td>
     </tr>
 
-**Selection Conclusion:** Although Candidate B experiences a slightly higher midspan chord force ($11.25\text{ kN}$ vs. $9.38\text{ kN}$) due to its shallower $2.0\text{ m}$ midspan depth, it remains well within stress and deflection limits ($6.34\text{ mm} \le 25\text{ mm}$) while reducing total structural mass by **23.8 kg**. Candidate B was therefore selected for full verification.
+**Selection Conclusion:** Although Candidate B experiences a slightly higher midspan chord force (11.25 kN vs. 9.38 kN) due to its shallower 2.0 m midspan depth, it remains well within stress and deflection limits (6.34 mm ≤ 25.0 mm) while reducing total structural mass by **23.8 kg**. Candidate B was therefore selected for full verification.
+
 ## Free Body Diagrams
 ## Member-Force Analysis
 ## Material & Cross-Section Selection
