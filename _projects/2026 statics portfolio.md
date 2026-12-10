@@ -17,9 +17,7 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 
 ## Geometry & Initial Sketches
 
-![Pratt Truss](/assets/images/pratt.png)
-
-![Initial Design Sketch](/assets/images/my_design.png)
+<img src="{{'/assets/images/my_design.png' | relative_url }}" alt="External Image" width="100">
 
 <table>
   <thead>
