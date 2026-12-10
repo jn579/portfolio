@@ -233,6 +233,7 @@ Dividing by **EA = 62,397 kN** gives the midspan vertical deflection before self
 
 ## Final Drawing & Recommendations
 <img src="{{'/assets/images/my_design.png' | relative_url }}" alt="External Image" width="500">
+
 The final design uses a symmetric 12.0 m inverted bottom-chord planar truss (six 2.0 m bays, tapering from 2.8 m at the supports to 2.0 m at midspan) fabricated from **6061-T6 aluminum hollow square tubing**. Pairing **60 × 60 × 4 mm** tubes on the six primary compression members (`AI, GM, IJ, LM, JK, KL`) with **35 × 35 × 3 mm** tubes on the remaining 19 members achieves a total two-truss structural mass of **160.2 kg** (a 42.2% reduction from the uniform-section design), maintains a minimum factor of safety of **2.90** against Euler buckling (well above the FS requirement), and limits maximum midspan vertical deflection to **6.34 mm** (well below the 25 mm limit.)
 
 ## Practical Engineering Recommendations
