@@ -31,7 +31,7 @@ To select the most efficient structural geometry before detailed optimization, C
 
 ## Free Body Diagrams and Member-Force Analysis
 
-[View Full Member Force Calculations (PDF)](/assets/pins.pdf) 
+[View Full Member Force Calculations (PDF)]({{ '/assets/pins.pdf' | relative_url }})
 
 <table class="truss-table">
   <thead>
