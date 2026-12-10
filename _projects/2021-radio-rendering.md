@@ -1,9 +1,7 @@
 ---
 layout: project
 title: Pedestrian Bridge Design
-description: Advanced CAD Project
-technologies:
-  - Autodesk Fusion
+description: 
 featured: false   # change to true to always show this project on your home page
 image: /assets/images/radio-machine-cad.jpg
 imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tubes and a tuning coil mounted above the dial and speaker grilles
@@ -14,20 +12,39 @@ imagealt: Line-art CAD drawing of a vintage tabletop radio, with four vacuum tub
 
 ## Executive Summary
 
-To provide the Ithaca community with a safe, lightweight pedestrian crossing across a 12.0 m gorge, this project develops and verifies a symmetric, planar pin-jointed truss bridge designed to support a 30 kN distributed pedestrian load (15 kN per longitudinal truss) while minimizing structural mass. Using an **inverted (sagging) bottom-chord truss configuration** spanning six 2.0 m bays—tapering from 2.8 m high at the pin-and-roller supports to 2.0 m at midspan—the final design optimizes member sizing with **6061-T6 aluminum hollow square tubing** ($60 \times 60 \times 4\text{ mm}$ for primary compression members and $35 \times 35 \times 3\text{ mm}$ for tension, vertical, and zero-force members).
 
-Accounting for both pedestrian tributary loads and structural self-weight, the final two-truss system achieves a total structural truss mass of **160.2 kg** (80.1 kg per truss), maintains a minimum factor of safety of **2.90** against Euler buckling ($\ge 2.0$ required), and limits maximum midspan vertical deflection to **6.34 mm** ($\le 25.0\text{ mm}$ allowable).
+To provide the Ithaca community with a safe, lightweight pedestrian crossing across a 12.0 m gorge, this project develops and verifies a symmetric, planar pin-jointed truss bridge designed to support a 30 kN distributed pedestrian load (15 kN per longitudinal truss) while minimizing structural mass.
+
+Using an **inverted (sagging) bottom-chord truss configuration** spanning six 2.0 m bays, tapering from 2.8 m high at the pin-and-roller supports to 2.0 m at midspan, the final design optimizes member sizing with **6061-T6 aluminum hollow square tubing** (60 × 60 × 4 mm for primary compression members and 35 × 35 × 3 mm for tension, vertical, and zero-force members).
+
+Accounting for both pedestrian tributary loads and structural self-weight, the final two-truss system achieves a total structural truss mass of **160.2 kg** (80.1 kg per truss), maintains a minimum factor of safety of **2.90** against Euler buckling (≥ 2.0 required), and limits maximum midspan vertical deflection to **6.34 mm** (≤ 25.0 mm allowable).
 
 ## Geometry & Initial Sketches
-To select the most efficient structural geometry before detailed optimization, **Candidate A (Constant-Height Pratt Truss, $h = 2.4\text{ m}$)** and **Candidate B (Inverted Bottom-Chord Truss, $h = 2.8\text{ m} \to 2.0\text{ m}$)** were evaluated under identical tributary loads ($1.25\text{ kN}$ ends, $2.50\text{ kN}$ interior) and two-size 6061-T6 aluminum tube sizing ($60 \times 60 \times 4\text{ mm}$ for primary compression members; $35 \times 35 \times 3\text{ mm}$ for tension, vertical, and zero-force members).
+To select the most efficient structural geometry before detailed optimization, **Candidate A (Constant-Height Pratt Truss, h = 2.4 m)** and **Candidate B (Inverted Bottom-Chord Truss, h = 2.8 m → 2.0 m)** were evaluated under identical tributary loads (1.25 kN ends, 2.50 kN interior) and two-size 6061-T6 aluminum tube sizing.
 
-| Comparison Metric | Candidate A: Constant-Height Pratt ($h = 2.4\text{ m}$) | Candidate B: Inverted Bottom-Chord ($h = 2.8\text{ m} \to 2.0\text{ m}$) | Engineering Advantage |
-| :--- | :---: | :---: | :---: |
-| **Total Member Length (1 Truss)** | $59.54\text{ m}$ | **$57.07\text{ m}$** | Saves $4.94\text{ m}$ of tubing across bridge |
-| **Zero-Force Members** | $2$ ($HA, NG$) | **$5$** ($HA, HI, KD, MN, NG$) | Eliminates heavy outer top-chord compression |
-| **Heavy Compression Tubing Required (1 Truss)** | $21.60\text{ m}$ | **$14.88\text{ m}$** | Verticals $IB, MF$ act in tension rather than compression |
-| **Total Bridge Truss Mass (2 Trusses)** | $184.0\text{ kg}$ | **$160.2\text{ kg}$** | **13.0% weight reduction** (meets primary objective) |
-| **Gorge Clearance & Profile** | Flat $2.4\text{ m}$ soffit | **Arched soffit ($+0.8\text{ m}$ midspan rise)** | Increases vertical clearance over the gorge |
+<table class="truss-table">
+  <thead>
+    <tr>
+      <th>Comparison Metric</th>
+      <th>Candidate A: Constant-Height Pratt</th>
+      <th>Candidate B: Inverted Bottom-Chord</th>
+      <th>Engineering Advantage</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Total Member Length (1 Truss)</td>
+      <td>59.54 m</td>
+      <td><strong>57.07 m</strong></td>
+      <td>Saves 4.94 m of tubing across bridge</td>
+    </tr>
+
+    <tr>
+      <td>Zero-Force Members</td>
+      <td>2 (HA, NG)</td>
+      <td><strong>5</strong> (HA, HI, KD, MN, NG)</td>
+      <td>Eliminates heavy outer top-chord compression</td>
+    </tr>
 
 **Selection Conclusion:** Although Candidate B experiences a slightly higher midspan chord force ($11.25\text{ kN}$ vs. $9.38\text{ kN}$) due to its shallower $2.0\text{ m}$ midspan depth, it remains well within stress and deflection limits ($6.34\text{ mm} \le 25\text{ mm}$) while reducing total structural mass by **23.8 kg**. Candidate B was therefore selected for full verification.
 ## Free Body Diagrams
