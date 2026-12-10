@@ -17,8 +17,8 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 
 ## Geometry & Initial Sketches
 
-<img src="{{'/assets/images/my_design.png' | relative_url }}" alt="External Image" width="500">
-<img src="{{'/assets/images/pratt.png' | relative_url }}" alt="External Image" width="500">
+<img src="{{'/assets/images/design final.png' | relative_url }}" alt="External Image" width="500">
+<img src="{{'/assets/images/pratt2 final.png' | relative_url }}" alt="External Image" width="500">
 
 <table>
   <thead>
@@ -94,6 +94,8 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 </table>
 
 ## Material & Cross-Section Selection
+<img src="{{'/assets/images/cross section.png' | relative_url }}" alt="External Image" width="500">
+<img src="{{'/assets/images/alum alloy.png' | relative_url }}" alt="External Image" width="500">
 
 ## Vertical Deflection (Virtual Work)
 
@@ -227,4 +229,10 @@ Dividing by **EA = 62,397 kN** gives the midspan vertical deflection before self
 
 
 ## Final Drawing & Recommendations
+<img src="{{'/assets/images/my design.png' | relative_url }}" alt="External Image" width="500">
+The final design uses a symmetric 12.0 m inverted bottom-chord planar truss (six 2.0 m bays, tapering from 2.8 m at the supports to 2.0 m at midspan) fabricated from **6061-T6 aluminum hollow square tubing**. Pairing **60 × 60 × 4 mm** tubes on the six primary compression members (`AI, GM, IJ, LM, JK, KL`) with **35 × 35 × 3 mm** tubes on the remaining 19 members achieves a total two-truss structural mass of **160.2 kg** (a 42.2% reduction from the uniform-section design), maintains a minimum factor of safety of **2.90** against Euler buckling (well above the FS requirement), and limits maximum midspan vertical deflection to **6.34 mm** (well below the 25 mm limit.)
 
+## Practical Engineering Recommendations
+* **Apply Loads at the Pins:** Connect deck cross-beams to the lower joints (`A`–`G`) so forces stay purely axial in the truss members rather than creating local bending moments in the bottom chord.
+* **Prevent Out-of-Plane Buckling:** Our 2D truss analysis only checks buckling in the plane of the truss, so add cross-bracing between the two trusses to keep long compression members from buckling sideways or swaying.
+* **Watch Joint Alignment & Thermal Expansion:** Make sure member lines of action meet cleanly at each joint to avoid extra bending stresses, use a roller/sliding support at one end so temperature changes don't build up thermal stress, and keep water out of the hollow aluminum tubes to prevent corrosion.
