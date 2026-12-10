@@ -20,8 +20,8 @@ Using an **inverted (sagging) bottom-chord truss configuration** spanning six 2.
 Accounting for both pedestrian tributary loads and structural self-weight, the final two-truss system achieves a total structural truss mass of **160.2 kg** (80.1 kg per truss), maintains a minimum factor of safety of **2.90** against Euler buckling (≥ 2.0 required), and limits maximum midspan vertical deflection to **6.34 mm** (≤ 25.0 mm allowable).
 
 ## Geometry & Initial Sketches
-<img src="/workspaces/portfolio/assets/images/my_design.png">
-<img src="/workspaces/portfolio/assets/images/pratt.png"> 
+<img src="assets/images/my_design.png" alt="My design sketch">
+<img src="assets/images/pratt.png" alt="Pratt truss sketch">
 To select the most efficient structural geometry before detailed optimization, **Candidate A (Constant-Height Pratt Truss, h = 2.4 m)** and **Candidate B (Inverted Bottom-Chord Truss, h = 2.8 m → 2.0 m)** were evaluated under identical tributary loads (1.25 kN ends, 2.50 kN interior) and two-size 6061-T6 aluminum tube sizing.
 
 <table class="truss-table">
