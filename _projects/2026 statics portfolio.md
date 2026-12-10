@@ -5,6 +5,7 @@ description:
 featured: false   # change to true to always show this project on your home page
 image: /assets/images/Front Cover.jpg
 imagealt: Azure Magazine HighLine Bridge
+permalink: /projects/pedestrianbridgedesign/
 ---
 
 ## Executive Summary
