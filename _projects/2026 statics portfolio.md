@@ -112,109 +112,88 @@ Dividing by **EA = 62,397 kN** gives the midspan vertical deflection before self
   After selecting the inverted bottom-chord geometry, three material and cross-section iterations were evaluated to satisfy factor-of-safety (&ge; 2.0) and vertical deflection (&le; 25 mm) limits while minimizing structural weight.
 </p>
 
+<h2>Comparison of Design Iterations</h2>
+<p>
+  Each iteration answers one clear question: first whether a uniform 6061-T6 aluminum square tube works under external loads, next whether it still holds up once its own weight is included, and finally whether downsizing lighter members reduces mass without sacrificing safety.
+</p>
+
 <table>
   <thead>
     <tr>
-      <th>Parameter</th>
-      <th>Iteration 1 (Baseline)</th>
-      <th>Iteration 2 (Uniform Tube)</th>
-      <th>Iteration 3 (Optimized Two-Size)</th>
+      <th>Iteration</th>
+      <th>Tube Section(s)</th>
+      <th>Loads Included</th>
+      <th>Single Truss Mass</th>
+      <th>Total Truss Mass (2 Trusses)</th>
+      <th>Min FS</th>
+      <th>Max Deflection</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Material</strong></td>
-      <td>ASTM-A36 Steel</td>
-      <td>Aluminum 6061-T6</td>
-      <td>Aluminum 6061-T6</td>
-    </tr>
-    <tr>
-      <td><strong>Cross-Section(s)</strong></td>
-      <td>Solid square 25 &times; 25 mm (all)</td>
-      <td>Hollow square 60 &times; 60 &times; 4 mm (all)</td>
-      <td>Group A: 60 &times; 60 &times; 4 mm<br>Group B: 35 &times; 35 &times; 3 mm</td>
-    </tr>
-    <tr>
-      <td><strong>Single Truss Mass</strong></td>
-      <td>280.4 kg</td>
+      <td><strong>Iteration 1</strong><br>(Initial Sizing)</td>
+      <td>60 &times; 60 &times; 4 mm (all members)</td>
+      <td>External load only</td>
       <td>138.7 kg</td>
-      <td><strong>80.1 kg</strong></td>
-    </tr>
-    <tr>
-      <td><strong>Total Bridge Truss Mass (2 Trusses)</strong></td>
-      <td>560.8 kg</td>
       <td>277.4 kg</td>
-      <td><strong>160.2 kg</strong></td>
+      <td>3.05 (Buckling on AI)</td>
+      <td>3.94 mm</td>
     </tr>
     <tr>
-      <td><strong>Min Factor of Safety (w/ Self-Weight)</strong></td>
-      <td>0.61 (Buckling fail on AI)</td>
+      <td><strong>Iteration 2</strong><br>(Self-Weight Check)</td>
+      <td>60 &times; 60 &times; 4 mm (all members)</td>
+      <td>External load + self-weight (&times;1.0907)</td>
+      <td>138.7 kg</td>
+      <td>277.4 kg</td>
       <td>2.80 (Buckling on AI)</td>
+      <td>4.29 mm</td>
+    </tr>
+    <tr>
+      <td><strong>Iteration 3</strong><br>(Final Weight Optimization)</td>
+      <td>60 &times; 60 &times; 4 mm (heavy compression)<br>35 &times; 35 &times; 3 mm (other members)</td>
+      <td>External load + updated self-weight (&times;1.0524)</td>
+      <td><strong>80.1 kg</strong></td>
+      <td><strong>160.2 kg</strong></td>
       <td><strong>2.90</strong> (Buckling on AI)</td>
-    </tr>
-    <tr>
-      <td><strong>Max Midspan Deflection (&Delta;<sub>D</sub>)</strong></td>
-      <td>N/A (buckles prior to full load)</td>
-      <td>4.30 mm</td>
       <td><strong>6.34 mm</strong> (&le; 25 mm)</td>
-    </tr>
-    <tr>
-      <td><strong>Design Status</strong></td>
-      <td><strong>FAIL</strong> (Buckling &amp; heavy)</td>
-      <td><strong>PASS</strong> (Over-designed tension bars)</td>
-      <td><strong>PASS (Selected Final Design)</strong></td>
     </tr>
   </tbody>
 </table>
 
 <details>
-  <summary><strong>Click to view full Iteration 1, 2, and 3 calculations</strong></summary>
+  <summary><strong>Click to view step-by-step math for Iterations 1, 2, and 3</strong></summary>
 
-  <h4>Iteration 1: Solid ASTM-A36 Steel Bars (25 mm &times; 25 mm)</h4>
+  <h4>Material &amp; Section Constants (6061-T6 Aluminum)</h4>
   <ul>
-    <li><strong>Material &amp; Section Properties:</strong> &rho; = 7861 kg/m<sup>3</sup>, &sigma;<sub>y</sub> = 248.2 MPa, E = 200.0 GPa; A = (0.025 m)<sup>2</sup> = 6.25 &times; 10<sup>&minus;4</sup> m<sup>2</sup>, I = (0.025 m)<sup>4</sup> / 12 = 3.255 &times; 10<sup>&minus;8</sup> m<sup>4</sup>.</li>
-    <li><strong>Single-Truss Mass:</strong> m<sub>1</sub> = 7861 &times; (6.25 &times; 10<sup>&minus;4</sup>) &times; 57.07 = <strong>280.4 kg</strong> (560.8 kg total).</li>
-    <li><strong>Euler Buckling Check on Diagonal AI (L = 3.441 m, F<sub>AI</sub> = 8.96 kN external):</strong><br>
-      P<sub>cr,AI</sub> = (&pi;<sup>2</sup> E I) / L<sup>2</sup> = [&pi;<sup>2</sup> (200.0 &times; 10<sup>9</sup>)(3.255 &times; 10<sup>&minus;8</sup>)] / (3.441)<sup>2</sup> = <strong>5.43 kN</strong>.<br>
-      FS<sub>buckling</sub> = 5.43 / 8.96 = <strong>0.61 &lt; 2.0 (FAIL)</strong>. Solid bars place too much mass near the neutral axis and buckle under light compression.
-    </li>
+    <li>&rho; = 2713 kg/m<sup>3</sup>, E = 69.64 GPa, &sigma;<sub>y</sub> = 241.3 MPa (&sigma;<sub>allow</sub> = 120.7 MPa for FS &ge; 2.0), total single-truss member length L<sub>tot</sub> = 57.066 m.</li>
+    <li><strong>60 &times; 60 &times; 4 mm tube</strong> (b<sub>i</sub> = 52 mm): A<sub>1</sub> = 0.060<sup>2</sup> &minus; 0.052<sup>2</sup> = 8.96 &times; 10<sup>&minus;4</sup> m<sup>2</sup>; I<sub>1</sub> = (0.060<sup>4</sup> &minus; 0.052<sup>4</sup>) / 12 = 4.707 &times; 10<sup>&minus;7</sup> m<sup>4</sup>; EA<sub>1</sub> = 62,397 kN.</li>
+    <li><strong>35 &times; 35 &times; 3 mm tube</strong> (b<sub>i</sub> = 29 mm): A<sub>2</sub> = 0.035<sup>2</sup> &minus; 0.029<sup>2</sup> = 3.84 &times; 10<sup>&minus;4</sup> m<sup>2</sup>; I<sub>2</sub> = (0.035<sup>4</sup> &minus; 0.029<sup>4</sup>) / 12 = 6.611 &times; 10<sup>&minus;8</sup> m<sup>4</sup>; EA<sub>2</sub> = 26,742 kN.</li>
   </ul>
 
-  <h4>Iteration 2: Uniform Hollow Aluminum 6061-T6 Tubes (60 &times; 60 &times; 4 mm)</h4>
+  <h4>Iteration 1: 60 &times; 60 &times; 4 mm Uniform Tube (External Load Only)</h4>
   <ul>
-    <li><strong>Material &amp; Section Properties:</strong> &rho; = 2713 kg/m<sup>3</sup>, &sigma;<sub>y</sub> = 241.3 MPa (&sigma;<sub>allow</sub> = 120.7 MPa for FS = 2.0), E = 69.64 GPa; A = 0.060<sup>2</sup> &minus; 0.052<sup>2</sup> = 8.96 &times; 10<sup>&minus;4</sup> m<sup>2</sup>, I = (0.060<sup>4</sup> &minus; 0.052<sup>4</sup>) / 12 = 4.707 &times; 10<sup>&minus;7</sup> m<sup>4</sup>, EA = 62,397 kN.</li>
-    <li><strong>Mass &amp; Self-Weight:</strong> m<sub>1</sub> = 2713 &times; (8.96 &times; 10<sup>&minus;4</sup>) &times; 57.07 = <strong>138.7 kg</strong> (277.4 kg total); W<sub>1</sub> = 1.361 kN (+9.07% load scale factor).</li>
-    <li><strong>Verification (with Self-Weight):</strong>
-      <ul>
-        <li><em>Max Compression Yield (JK, KL):</em> F = 11.25 &times; 1.0907 = 12.27 kN &rArr; &sigma; = 13.69 MPa &rArr; FS<sub>yield</sub> = <strong>17.6 &ge; 2.0 (PASS)</strong>.</li>
-        <li><em>Critical Euler Buckling (AI, GM):</em> P<sub>cr,AI</sub> = [&pi;<sup>2</sup> (69.64 &times; 10<sup>9</sup>)(4.707 &times; 10<sup>&minus;7</sup>)] / (3.441)<sup>2</sup> = <strong>27.32 kN</strong> vs. F = 8.96 &times; 1.0907 = 9.77 kN &rArr; FS<sub>buckling</sub> = <strong>2.80 &ge; 2.0 (PASS)</strong>.</li>
-        <li><em>Midspan Deflection (&Delta;<sub>D</sub>):</em> &Delta;<sub>D,ext</sub> = 245.70 / 62,397 = 3.94 mm &rArr; &Delta;<sub>D,final</sub> = 3.94 &times; 1.0907 = <strong>4.30 mm &le; 25 mm (PASS)</strong>.</li>
-      </ul>
-    </li>
+    <li><strong>Mass:</strong> m<sub>1</sub> = &rho; A<sub>1</sub> L<sub>tot</sub> = 2713 &times; (8.96 &times; 10<sup>&minus;4</sup>) &times; 57.066 = <strong>138.7 kg</strong> per truss (<strong>277.4 kg</strong> for two trusses).</li>
+    <li><strong>Yield check (top chord JK, KL: F = 11.25 kN):</strong> &sigma; = 11,250 / (8.96 &times; 10<sup>&minus;4</sup>) = 12.56 MPa &rArr; FS<sub>yield</sub> = 241.3 / 12.56 = <strong>19.2 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Buckling check (diagonal AI, L = 3.441 m, F = 8.961 kN):</strong> P<sub>cr,AI</sub> = [&pi;<sup>2</sup> (69.64 &times; 10<sup>9</sup>)(4.707 &times; 10<sup>&minus;7</sup>)] / (3.441)<sup>2</sup> = <strong>27.32 kN</strong> &rArr; FS<sub>buckling</sub> = 27.32 / 8.961 = <strong>3.05 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Deflection (virtual work sum &Sigma;n<sub>i</sub>F<sub>i</sub>L<sub>i</sub> = 245.70 kN<sup>2</sup>&middot;m):</strong> &Delta;<sub>D</sub> = (245.70 / 62,397) &times; 1000 = <strong>3.94 mm &le; 25 mm (PASS)</strong>.</li>
   </ul>
 
-  <h4>Iteration 3: Optimized Two-Size Aluminum 6061-T6 Design (Selected)</h4>
+  <h4>Iteration 2: Adding Self-Weight to the Uniform 60 &times; 60 &times; 4 mm Tube</h4>
   <ul>
-    <li><strong>Member Grouping:</strong>
-      <ul>
-        <li><em>Group A (60 &times; 60 &times; 4 mm):</em> 6 primary compression members (AI, GM, IJ, LM, JK, KL), total length L<sub>A</sub> = 14.882 m, A<sub>A</sub> = 8.96 &times; 10<sup>&minus;4</sup> m<sup>2</sup>, I<sub>A</sub> = 4.707 &times; 10<sup>&minus;7</sup> m<sup>4</sup>, EA<sub>A</sub> = 62,397 kN.</li>
-        <li><em>Group B (35 &times; 35 &times; 3 mm):</em> 19 tension, short compression, and zero-force members, total length L<sub>B</sub> = 42.184 m, A<sub>B</sub> = 0.035<sup>2</sup> &minus; 0.029<sup>2</sup> = 3.84 &times; 10<sup>&minus;4</sup> m<sup>2</sup>, I<sub>B</sub> = (0.035<sup>4</sup> &minus; 0.029<sup>4</sup>) / 12 = 6.611 &times; 10<sup>&minus;8</sup> m<sup>4</sup>, EA<sub>B</sub> = 26,742 kN.</li>
-      </ul>
-    </li>
-    <li><strong>Mass &amp; Self-Weight Scaling:</strong>
-      <ul>
-        <li>m<sub>1</sub> = 2713 &times; [(8.96 &times; 10<sup>&minus;4</sup>)(14.882) + (3.84 &times; 10<sup>&minus;4</sup>)(42.184)] = <strong>80.1 kg/truss</strong> (<strong>160.2 kg</strong> total, a 42.2% reduction from Iteration 2).</li>
-        <li>W<sub>1</sub> = 80.1 &times; 9.81 = 0.786 kN (0.0655 kN/m) &rArr; +0.0655 kN at ends (1.316 kN total) and +0.1310 kN at interior nodes (2.631 kN total) &rArr; load scale factor = 2.631 / 2.500 = <strong>1.0524</strong>.</li>
-      </ul>
-    </li>
-    <li><strong>Verification (with Self-Weight):</strong>
-      <ul>
-        <li><em>Group A Critical Buckling (AI, GM):</em> F<sub>AI,final</sub> = 8.961 &times; 1.0524 = 9.43 kN vs. P<sub>cr,AI</sub> = 27.32 kN &rArr; FS<sub>buckling</sub> = <strong>2.90 &ge; 2.0 (PASS)</strong>.</li>
-        <li><em>Group B Compression Buckling (JC, LE, L = 2.100 m):</em> F<sub>JC,final</sub> = 1.726 &times; 1.0524 = 1.82 kN vs. P<sub>cr,JC</sub> = [&pi;<sup>2</sup>(69.64 &times; 10<sup>9</sup>)(6.611 &times; 10<sup>&minus;8</sup>)] / (2.100)<sup>2</sup> = 10.30 kN &rArr; FS<sub>buckling</sub> = <strong>5.66 &ge; 2.0 (PASS)</strong>.</li>
-        <li><em>Group B Max Tension Yield (CD, DE):</em> F<sub>CD,final</sub> = 9.536 &times; 1.0524 = 10.04 kN &rArr; &sigma;<sub>CD</sub> = 26.14 MPa &rArr; FS<sub>yield</sub> = 241.3 / 26.14 = <strong>9.23 &ge; 2.0 (PASS)</strong>.</li>
-        <li><em>Virtual Work Deflection (&Delta;<sub>D</sub>):</em> &Delta;<sub>D,ext</sub> = (147.99 / 62,397) + (97.71 / 26,742) = 2.372 mm + 3.654 mm = 6.03 mm &rArr; &Delta;<sub>D,final</sub> = 6.03 &times; 1.0524 = <strong>6.34 mm &le; 25.0 mm (PASS)</strong>.</li>
-      </ul>
-    </li>
+    <li><strong>Self-weight &amp; load scaling:</strong> W<sub>1</sub> = 138.72 &times; 9.81 = 1.361 kN over 12.0 m (w<sub>sw</sub> = 0.1134 kN/m). Interior nodes increase from 2.50 kN to 2.50 + 0.1134(2.0) = 2.727 kN, giving a scale factor of 2.727 / 2.500 = <strong>1.0907</strong>.</li>
+    <li><strong>Yield check (JK, KL):</strong> F = 11.25 &times; 1.0907 = 12.27 kN &rArr; &sigma; = 13.69 MPa &rArr; FS<sub>yield</sub> = <strong>17.6 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Buckling check (AI):</strong> F = 8.961 &times; 1.0907 = 9.77 kN vs. P<sub>cr,AI</sub> = 27.32 kN &rArr; FS<sub>buckling</sub> = <strong>2.80 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Deflection:</strong> &Delta;<sub>D</sub> = 3.94 &times; 1.0907 = <strong>4.29 mm &le; 25 mm (PASS)</strong>.</li>
+  </ul>
+
+  <h4>Iteration 3: Two-Size Tube Optimization (With Self-Weight)</h4>
+  <ul>
+    <li><strong>Why change sizes:</strong> Only six compression members (AI, GM, IJ, LM, JK, KL; total L<sub>A</sub> = 14.882 m) need the stiffer 60 &times; 60 &times; 4 mm tube. The remaining 19 members (total L<sub>B</sub> = 42.184 m) carry lower forces or zero force, so using 35 &times; 35 &times; 3 mm tubing cuts weight.</li>
+    <li><strong>Updated mass &amp; self-weight scaling:</strong> m<sub>1</sub> = 2713 &times; [(8.96 &times; 10<sup>&minus;4</sup>)(14.882) + (3.84 &times; 10<sup>&minus;4</sup>)(42.184)] = <strong>80.1 kg</strong> per truss (<strong>160.2 kg</strong> total, a 42.2% drop). With W<sub>1</sub> = 0.786 kN, interior loads become 2.631 kN, giving a scale factor of <strong>1.0524</strong>.</li>
+    <li><strong>Buckling check (AI, 60 &times; 60 &times; 4 mm):</strong> F = 8.961 &times; 1.0524 = 9.43 kN vs. P<sub>cr,AI</sub> = 27.32 kN &rArr; FS<sub>buckling</sub> = <strong>2.90 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Buckling check (JC, L = 2.100 m, 35 &times; 35 &times; 3 mm):</strong> P<sub>cr,JC</sub> = [&pi;<sup>2</sup>(69.64 &times; 10<sup>9</sup>)(6.611 &times; 10<sup>&minus;8</sup>)] / (2.100)<sup>2</sup> = 10.30 kN vs. F = 1.726 &times; 1.0524 = 1.82 kN &rArr; FS<sub>buckling</sub> = <strong>5.67 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Yield check (CD tension, 35 &times; 35 &times; 3 mm):</strong> F = 9.536 &times; 1.0524 = 10.04 kN &rArr; &sigma; = 26.14 MPa &rArr; FS<sub>yield</sub> = 241.3 / 26.14 = <strong>9.23 &ge; 2.0 (PASS)</strong>.</li>
+    <li><strong>Deflection:</strong> Group A virtual work sum is 147.99 kN<sup>2</sup>&middot;m and Group B is 97.71 kN<sup>2</sup>&middot;m. External deflection is (147.99 / 62,397 + 97.71 / 26,742) &times; 1000 = 6.03 mm; with self-weight (&times;1.0524), &Delta;<sub>D</sub> = <strong>6.34 mm &le; 25 mm (PASS)</strong>.</li>
   </ul>
 </details>
 
