@@ -62,6 +62,7 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 </p>
 
 ## Free Body Diagrams and Member-Force Analysis
+<img src="{{'/assets/images/calcs.png' | relative_url }}" alt="External Image" width="500">
 
 [View Full Member Force Calculations (PDF)]({{ '/assets/pins.pdf' | relative_url }})
 
