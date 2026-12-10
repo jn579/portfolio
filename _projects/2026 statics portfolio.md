@@ -98,7 +98,7 @@ The final two-truss system achieves a total structural mass of **160.2 kg**, mai
 ## Material & Cross-Section Selection
 <img src="{{'/assets/images/cross section.png' | relative_url }}" alt="External Image" width="500">
 <img src="{{'/assets/images/alum alloy.png' | relative_url }}" alt="External Image" width="500">
-<img src="{{'/assets/images/amin.png' | relative_url }}" alt="External Image" width="500">
+<img src="{{'/assets/images/amin.jpg' | relative_url }}" alt="External Image" width="500">
 
 ## Vertical Deflection (Virtual Work)
 
