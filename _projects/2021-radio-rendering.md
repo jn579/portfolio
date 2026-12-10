@@ -50,12 +50,6 @@ To select the most efficient structural geometry before detailed optimization, *
 
 ## Free Body Diagrams
 ## Member-Force Analysis
-## Material & Cross-Section Selection
-## Vertical Deflection (Virtual Work)
-## Design Iterations & Mass
-
-## Final Drawing & Recommendations
-
 <table class="truss-table">
   <thead>
     <tr>
@@ -83,3 +77,50 @@ To select the most efficient structural geometry before detailed optimization, *
     <tr><td>JD, LD</td><td>2.828</td><td>+2.44</td><td>Tension</td></tr>
   </tbody>
 </table>
+## Material & Cross-Section Selection
+## Vertical Deflection (Virtual Work)
+Using **Aluminum Alloy 6061-T6** (E = 69.64 GPa, ρ = 2713 kg/m³, σᵧ = 241.3 MPa) and a uniform **60 mm × 60 mm × 4 mm hollow square tube** (A = 8.96 × 10⁻⁴ m², I = 4.707 × 10⁻⁷ m⁴, EA = 62,397 kN):
+
+The virtual forces *nᵢ* (for a 1 kN downward unit load at midspan Joint D) depend only on truss geometry and remain unchanged.
+
+<table class="truss-table">
+  <thead>
+    <tr>
+      <th>Member Pair</th>
+      <th>n<sub>i</sub></th>
+      <th>F<sub>i</sub> (kN)</th>
+      <th>L<sub>i</sub> (m)</th>
+      <th>2·n<sub>i</sub>F<sub>i</sub>L<sub>i</sub> (kN²·m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>AI, GM</td><td>-0.7169</td><td>-8.961</td><td>3.441</td><td>44.21</td></tr>
+    <tr><td>IJ, LM</td><td>-0.9524</td><td>-9.524</td><td>2.000</td><td>36.28</td></tr>
+    <tr><td>JK, KL</td><td>-1.5000</td><td>-11.250</td><td>2.000</td><td>67.50</td></tr>
+    <tr><td>JC, LE</td><td>-0.5476</td><td>-1.726</td><td>2.100</td><td>3.97</td></tr>
+    <tr><td>AB, FG</td><td>+0.4250</td><td>+5.312</td><td>2.040</td><td>9.21</td></tr>
+    <tr><td>BC, EF</td><td>+0.4213</td><td>+5.267</td><td>2.022</td><td>8.97</td></tr>
+    <tr><td>CD, DE</td><td>+0.9534</td><td>+9.536</td><td>2.002</td><td>36.40</td></tr>
+    <tr><td>IB, MF</td><td>+0.0208</td><td>+2.761</td><td>2.400</td><td>0.28</td></tr>
+    <tr><td>IC, ME</td><td>+0.7768</td><td>+6.258</td><td>2.900</td><td>28.19</td></tr>
+    <tr><td>JD, LD</td><td>+0.7745</td><td>+2.441</td><td>2.828</td><td>10.69</td></tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th colspan="4">Total Σ(n<sub>i</sub>F<sub>i</sub>L<sub>i</sub>)</th>
+      <th>245.70 kN²·m</th>
+    </tr>
+  </tfoot>
+</table>
+
+Dividing by **EA = 62,397 kN** gives the midspan vertical deflection before self-weight:
+
+**Δ<sub>D,ext</sub> = 245.70 / 62,397 = 0.003938 m = 3.94 mm**
+
+**PASS** (3.94 mm ≤ 25 mm allowable)
+## Design Iterations & Mass
+## Updated Virtual Work Deflection Summation (Iteration 1)
+
+
+## Final Drawing & Recommendations
+
